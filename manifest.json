@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "harbor-initiative.pulse",
+  "name": "Pulse",
+  "version": "0.1.0",
+  "author": "Amyn Porbanderwala",
+  "license": "MIT",
+  "description": "A lightweight, local-only system activity bar widget for Omarchy: CPU, RAM, temperature, network, and processes.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Pulse",
+    "description": "Live CPU, RAM, temperature, network, and process activity with a three-minute history.",
+    "category": "Desktop",
+    "allowMultiple": false,
+    "defaultSection": "centerBegin",
+    "defaults": {
+      "display": "Trace",
+      "cpuWarn": 70,
+      "cpuCritical": 90,
+      "ramWarn": 70,
+      "ramCritical": 90,
+      "tempWarnOffset": 20,
+      "tempCriticalOffset": 10,
+      "processCount": 6,
+      "networkInterface": ""
+    },
+    "schema": [
+      {
+        "key": "display",
+        "type": "enum",
+        "label": "Bar display",
+        "options": ["Trace", "Meters", "Numbers", "Minimal"],
+        "defaultValue": "Trace",
+        "description": "Trace shows live histories, Meters adds gauges, Numbers uses text, and Minimal is an icon with two micro-bars."
+      },
+      {
+        "key": "cpuWarn",
+        "type": "integer",
+        "label": "CPU warning threshold (%)",
+        "min": 10,
+        "max": 99,
+        "step": 1,
+        "defaultValue": 70,
+        "description": "Percent of all logical CPU capacity. At or above this value CPU turns amber."
+      },
+      {
+        "key": "cpuCritical",
+        "type": "integer",
+        "label": "CPU critical threshold (%)",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 90,
+        "description": "At or above this value CPU turns red."
+      },
+      {
+        "key": "ramWarn",
+        "type": "integer",
+        "label": "RAM warning threshold (%)",
+        "min": 10,
+        "max": 99,
+        "step": 1,
+        "defaultValue": 70,
+        "description": "RAM usage at or above this value turns amber."
+      },
+      {
+        "key": "ramCritical",
+        "type": "integer",
+        "label": "RAM critical threshold (%)",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 90,
+        "description": "RAM usage at or above this value turns red."
+      },
+      {
+        "key": "tempWarnOffset",
+        "type": "integer",
+        "label": "Temperature warning below limit (°C)",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 20,
+        "description": "Temperatures within this many degrees of a sensor's limit turn amber."
+      },
+      {
+        "key": "tempCriticalOffset",
+        "type": "integer",
+        "label": "Temperature critical below limit (°C)",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 10,
+        "description": "Temperatures within this many degrees of a sensor's limit turn red."
+      },
+      {
+        "key": "processCount",
+        "type": "integer",
+        "label": "Process rows",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "defaultValue": 6,
+        "description": "Maximum number of rows shown in the on-demand process ranking."
+      },
+      {
+        "key": "networkInterface",
+        "type": "string",
+        "label": "Network interface",
+        "defaultValue": "",
+        "description": "Leave empty to follow the default route. Set a name such as wlp1s0 to pin traffic to one interface."
+      }
+    ]
+  }
+}
